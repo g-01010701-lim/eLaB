@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Multiplication using e-LaB</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent-blue: #2980b9;
+            --accent-green: #27ae60;
+            --accent-red: #e74c3c;
+            --background: #f4f7f9;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 2.2em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        h2 {
+            color: var(--accent-blue);
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 8px;
+            margin-top: 30px;
+        }
+
+        .video-section {
+            background: #eef7fa;
+            padding: 20px;
+            border-left: 5px solid var(--accent-blue);
+            border-radius: 6px;
+            margin-bottom: 25px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-link-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        /* Dashboard/Summary Styles */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            border: 1px solid #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-card .value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-card .label {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 5px;
+        }
+
+        .stat-card.correct-card { border-top: 4px solid var(--accent-green); }
+        .stat-card.wrong-card { border-top: 4px solid var(--accent-red); }
+        .stat-card.total-card { border-top: 4px solid var(--accent-blue); }
+
+        /* Quiz Workspace */
+        .quiz-container {
+            background: #fafbfc;
+            padding: 30px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .question {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        input[type="number"] {
+            font-size: 1.6em;
+            padding: 12px;
+            width: 220px;
+            text-align: center;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.1);
+        }
+
+        button {
+            font-size: 1.1em;
+            padding: 12px 24px;
+            margin: 5px;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            font-weight: 600;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-check { background-color: var(--accent-green); }
+        .btn-check:hover { background-color: #219653; }
+
+        .btn-next { background-color: var(--accent-blue); }
+        .btn-next:hover { background-color: #2471a3; }
+
+        .feedback {
+            font-size: 1.3em;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .correct { color: var(--accent-green); }
+        .wrong { color: var(--accent-red); }
+
+        /* Solution Breakdown Section */
+        .solution-box {
+            display: none;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 25px;
+            text-align: left;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .solution-box h3 {
+            margin-top: 0;
+            color: var(--primary);
+            border-bottom: 1px solid #edf2f7;
+            padding-bottom: 8px;
+        }
+
+        .method-block {
+            margin-bottom: 20px;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        /* Box Method Table Styling */
+        .box-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 1.1em;
+        }
+
+        .box-table td, .box-table th {
+            border: 2px solid #bdc3c7;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .box-table th {
+            background-color: #eaeded;
+            color: var(--primary);
+        }
+
+        .highlight-row-1 { background-color: #e8f4f8; color: #1b4f72; }
+        .highlight-row-2 { background-color: #fef9e7; color: #7d6608; }
+
+        /* Line Method SVG Area */
+        .svg-wrap {
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        /* History Table Styling */
+        .history-section {
+            margin-top: 35px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.95em;
+        }
+
+        .history-table th, .history-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .history-table th {
+            background-color: #f1f5f9;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .badge-correct { background-color: #d4edda; color: #155724; }
+        .badge-wrong { background-color: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Easy Multiplication using e-LaB</h1>
+    <div class="subtitle">Interactive Mathematics Learning Portal</div>
+    
+    <div>
+        <h2>1. Tutorial Lesson</h2>
+        <div class="video-section">
+            <div class="video-link-title">Video Reference: Line and Box Tutorial</div>
+            <p style="margin: 0 0 15px 0; color: #555; font-size: 0.95em;">
+                Watch the innovative <strong>LaB (Line and Box) Method</strong> tutorial below to discover how to easily break down multi-digit multiplication.
+            </p>
+            
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/VazC4D9gzcs" title="Line and Box Tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <h2>2. Performance Summary</h2>
+        <div class="dashboard">
+            <div class="stat-card total-card">
+                <div class="value" id="stat_total">0</div>
+                <div class="label">Total Solved</div>
+            </div>
+            <div class="stat-card correct-card">
+                <div class="value" id="stat_correct">0</div>
+                <div class="label">Correct</div>
+            </div>
+            <div class="stat-card wrong-card">
+                <div class="value" id="stat_wrong">0</div>
+                <div class="label">Incorrect</div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <h2>3. Practice Arena</h2>
+        <p style="color: #666;">Grab a piece of scratch paper, apply the LaB method, and find the product:</p>
+        
+        <div class="quiz-container">
+            <div class="question" id="question_text">Click the button below to start!</div>
+            <input type="number" id="student_answer" placeholder="Your Answer" style="display:none;" onkeydown="if(event.key==='Enter') semakJawapan()">
+            <br>
+            <button id="btn_submit" style="display:none;" class="btn-check" onclick="semakJawapan()">Check Answer</button>
+            <button class="btn-next" id="btn_action" onclick="janaSoalan()">Generate Question</button>
+            
+            <div id="feedback_text" class="feedback"></div>
+        </div>
+    </div>
+
+    <div class="solution-box" id="solution_panel">
+        <h3><span style="color:var(--accent-blue);">e-LaB</span> Step-by-Step Breakdown</h3>
+        
+        <div class="method-block">
+            <strong>Step 1: The Box Method Layout</strong>
+            <p style="font-size:0.95em; color:#555; margin: 5px 0 15px 0;">
+                Decompose the multiplication row-by-row based on the place values of the multiplier.
+            </p>
+            <div id="box_method_table_container"></div>
+        </div>
+
+        <div class="method-block">
+            <strong>Step 2: Line Method Visualizer (Alternative Shortcut)</strong>
+            <p id="line_method_desc" style="font-size:0.95em; color:#555; margin: 5px 0 15px 0;"></p>
+            <div class="svg-wrap" id="line_method_svg_container"></div>
+        </div>
+    </div>
+
+    <div class="history-section">
+        <h2>4. Session Log</h2>
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Question</th>
+                    <th>Your Answer</th>
+                    <th>Correct Answer</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="history_rows">
+                <tr>
+                    <td colspan="5" style="text-align:center; color:#999; font-style:italic;">No questions answered yet.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    let currentNum1 = 0;
+    let currentNum2 = 0;
+    let correctAnswer = 0;
+    
+    let totalQuestions = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let attemptHistory = [];
+
+    function janaSoalan() {
+        // Generate random 3-digit and 2-digit numbers matching the tutorial complexity
+        currentNum1 = Math.floor(Math.random() * 900) + 100; // 100 - 999
+        currentNum2 = Math.floor(Math.random() * 90) + 10;   // 10 - 99
+        correctAnswer = currentNum1 * currentNum2;
+
+        document.getElementById("question_text").innerText = currentNum1 + " × " + currentNum2;
+        document.getElementById("student_answer").value = "";
+        document.getElementById("student_answer").style.display = "inline-block";
+        document.getElementById("btn_submit").style.display = "inline-block";
+        document.getElementById("feedback_text").innerText = "";
+        document.getElementById("btn_action").innerText = "Skip / Next Question";
+        document.getElementById("solution_panel").style.display = "none";
+        
+        document.getElementById("student_answer").focus();
+    }
+
+    function semakJawapan() {
+        let inputField = document.getElementById("student_answer");
+        let userAnswer = parseInt(inputField.value);
+        let feedbackEl = document.getElementById("feedback_text");
+
+        if (isNaN(userAnswer)) {
+            feedbackEl.innerText = "Please enter your answer first.";
+            feedbackEl.className = "feedback wrong";
+            return;
+        }
+
+        // Prevent duplicate scoring if checking the same question twice
+        document.getElementById("btn_submit").style.display = "none";
+
+        let isCorrect = (userAnswer === correctAnswer);
+        totalQuestions++;
+        
+        if (isCorrect) {
+            correctCount++;
+            feedbackEl.innerText = "🎉 Excellent! Your answer is correct.";
+            feedbackEl.className = "feedback correct";
+        } else {
+            wrongCount++;
+            feedbackEl.innerText = "❌ Incorrect. Review the correct steps below.";
+            feedbackEl.className = "feedback wrong";
+        }
+
+        // Update Stats Dashboard
+        document.getElementById("stat_total").innerText = totalQuestions;
+        document.getElementById("stat_correct").innerText = correctCount;
+        document.getElementById("stat_wrong").innerText = wrongCount;
+
+        // Save to log history list
+        attemptHistory.unshift({
+            index: totalQuestions,
+            question: currentNum1 + " × " + currentNum2,
+            user: userAnswer,
+            correct: correctAnswer,
+            status: isCorrect ? "Correct" : "Incorrect"
+        });
+
+        updateHistoryTable();
+        generateLaBExplanation();
+    }
+
+    function updateHistoryTable() {
+        let tbody = document.getElementById("history_rows");
+        tbody.innerHTML = "";
+
+        attemptHistory.forEach(item => {
+            let row = document.createElement("tr");
+            let badgeClass = item.status === "Correct" ? "badge-correct" : "badge-wrong";
+            
+            row.innerHTML = `
+                <td>${item.index}</td>
+                <td style="font-weight:600;">${item.question}</td>
+                <td>${item.user}</td>
+                <td style="font-weight:600; color:var(--accent-green);">${item.correct}</td>
+                <td><span class="status-badge ${badgeClass}">${item.status}</span></td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    function generateLaBExplanation() {
+        let panel = document.getElementById("solution_panel");
+        panel.style.display = "block";
+
+        // Extract individual digits
+        let n1Str = String(currentNum1);
+        let n2Str = String(currentNum2);
+        
+        let u1 = parseInt(n1Str[2]); // Units
+        let t1 = parseInt(n1Str[1]); // Tens
+        let h1 = parseInt(n1Str[0]); // Hundreds
+
+        let u2 = parseInt(n2Str[1]); // Multiplier Units
+        let t2 = parseInt(n2Str[0]); // Multiplier Tens
+
+        // 1. Build the Box Table dynamic representation
+        let row1_u = String(u1 * u2).padStart(2, '0');
+        let row1_t = String(t1 * u2).padStart(2, '0');
+        let row1_h = String(h1 * u2).padStart(2, '0');
+        let sum_row1 = currentNum1 * u2;
+
+        let row2_u = String(u1 * t2).padStart(2, '0');
+        let row2_t = String(t1 * t2).padStart(2, '0');
+        let row2_h = String(h1 * t2).padStart(2, '0');
+        let sum_row2 = currentNum1 * t2 * 10;
+
+        let tableHtml = `
+            <table class="box-table">
+                <thead>
+                    <tr>
+                        <th>Operation Step</th>
+                        <th>Hundreds (${h1})</th>
+                        <th>Tens (${t1})</th>
+                        <th>Units (${u1})</th>
+                        <th>Partial Row Sum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="highlight-row-1">
+                        <td>Multiply by Units (${u2})</td>
+                        <td>${row1_h}</td>
+                        <td>${row1_t}</td>
+                        <td>${row1_u}</td>
+                        <td>+ ${sum_row1}</td>
+                    </tr>
+                    <tr class="highlight-row-2">
+                        <td>Multiply by Tens (${t2}0)</td>
+                        <td>${row2_h}</td>
+                        <td>${row2_t}</td>
+                        <td>${row2_u}</td>
+                        <td>+ ${sum_row2}</td>
+                    </tr>
+                    <tr style="font-size:1.1em; background:#eaeded;">
+                        <td colspan="4" style="text-align:right; padding-right:20px;">FINAL PRODUCT:</td>
+                        <td style="color:var(--accent-blue); font-size:1.2em;">${correctAnswer}</td>
+                    </tr>
+                </tbody>
+            </table>
+        `;
+        document.getElementById("box_method_table_container").innerHTML = tableHtml;
+
+        // 2. Generate the Line Method dynamic SVG example
+        // We will visualize the multiplication of Multiplicand Units digit * Multiplier Units digit
+        let linesV = u1 === 0 ? 1 : u1; 
+        let linesH = u2 === 0 ? 1 : u2; 
+
+        document.getElementById("line_method_desc").innerHTML = 
+            `If any single-digit multiplication feels tough, use the **Line Intersection Technique** from the video. Here is the visual proof for the unit digits interaction: <strong>${u1} × ${u2} = ${u1 * u2}</strong>. Draw ${linesV} vertical line(s) intersecting with ${linesH} horizontal line(s), then count the green intersection nodes.`;
+
+        let svgWidth = (linesV + 1) * 35;
+        let svgHeight = (linesH + 1) * 35;
+        
+        let svgHtml = `<svg width="${svgWidth}" height="${svgHeight}" style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; margin-top:10px;">`;
+        
+        // Draw vertical lines
+        for(let i = 1; i <= linesV; i++) {
+            let x = i * 35;
+            svgHtml += `<line x1="${x}" y1="15" x2="${x}" y2="${svgHeight - 15}" stroke="#2980b9" stroke-width="3" />`;
+        }
+        
+        // Draw horizontal lines
+        for(let j = 1; j <= linesH; j++) {
+            let y = j * 35;
+            svgHtml += `<line x1="15" y1="${y}" x2="${svgWidth - 15}" y2="${y}" stroke="#e74c3c" stroke-width="3" />`;
+        }
+        
+        // Draw intersection nodes (only if real values > 0)
+        if (u1 > 0 && u2 > 0) {
+            for(let i = 1; i <= linesV; i++) {
+                for(let j = 1; j <= linesH; j++) {
+                    svgHtml += `<circle cx="${i * 35}" cy="${j * 35}" r="5" fill="#27ae60" />`;
+                }
+            }
+        }
+        
+        svgHtml += `</svg>`;
+        document.getElementById("line_method_svg_container").innerHTML = svgHtml;
+    }
+</script>
+
+</body>
+</html>
